@@ -14,17 +14,17 @@ vec3_velocity: res u8t vector.vector_size
 _start: # Runs once when the VM starts.
     # Initialize your game state here.
 
+    # coordinate player
     mov a0,20.0
     mov a1,20.0
     mov a2,1.0 # is point
-    mov a3,vec3_coords
-    cal vec3_store
-
-    mov a0,0.5
-    mov a1,0.5
-    mov a2,0.0 # is vec
-    mov a3,vec3_velocity
-    cal vec3_store
+    # v player
+    mov a3,-0.5
+    mov a4,-0.4
+    mov a5,0.0 # is vec
+    mov a6,vec3_coords
+    mov a7,vec3_velocity
+    cal vec3_store_2
 
 
     exit
@@ -44,25 +44,25 @@ _update: # Runs at 60 Hz.
     # a0..a2: Vec A (x, y, z)
     # a3..a5: Vec B (x, y, z)
 
-    # check borders
-    # x
-    cmp flt,a0,1.0
+    cmp flt, a0, 0.0
     jtr .inverse_x
-    cmp fgt,a0,SCREEN_WIDTH-1.0
+    cmp fgt, a0, SCREEN_WIDTH - 0.0
     jtr .inverse_x
-    # y
-    cmp flt,a1,1.0
-    jtr .inverse_y
-    cmp fgt,a1,SCREEN_HEIGHT-1.0
-    jtr .inverse_y
+    jmp .check_y
 
-    .inverse_x:
-    fmul a3,a3,-1.0
+.inverse_x:
+    fmul a3, a3, -1.0
 
+.check_y:
+    # --- Y-Grenzen: (y < 1.0) ODER (y > SCREEN_HEIGHT - 1.0) ---
+    cmp flt, a1, 0.0
+    jtr .inverse_y
+    cmp fgt, a1, SCREEN_HEIGHT - 0.0
+    jtr .inverse_y
     jmp .add_
 
-    .inverse_y:
-    fmul a4,a4,-1.0
+.inverse_y:
+    fmul a4, a4, -1.0
 
     .add_:
     fadd a0,a0,a3
@@ -88,8 +88,8 @@ _draw: # Runs at 60 Hz and updates the front buffer.
     cal vec3_load
     fcti a0,a0
     fcti a1,a1
-    mov a2,2
-    mov a3,2
+    mov a2,1
+    mov a3,1
     mov a4,255
 
     syscall SYS_DRAW_RECT
