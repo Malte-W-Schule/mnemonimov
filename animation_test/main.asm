@@ -20,8 +20,8 @@ _start: # Runs once when the VM starts.
     mov a3,vec3_coords
     cal vec3_store
 
-    mov a0,0.1
-    mov a1,0.1
+    mov a0,0.5
+    mov a1,0.5
     mov a2,0.0 # is vec
     mov a3,vec3_velocity
     cal vec3_store
