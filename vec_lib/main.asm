@@ -214,7 +214,9 @@ sbmk "vec3 store 2"
 vec3_store_2:
     # --- Store Vec A ---
     cea a6, 0, 1
-    cal vec3_store
+    ste f32t, vector.x, a0              # Store A.x
+    ste f32t, vector.y, a1              # Store A.y
+    ste f32t, vector.z, a2              # Store A.z
 
     # --- Store Vec B ---
     cea a7, 0, 1
