@@ -6,7 +6,7 @@ buffer: res u8t MAX_TERMINAL_INPUT_SIZE
 
 bmk "Includes"
 
-include "../vec_libary/main.asm"
+include "../vec_lib/main.asm"
 
 
 bmk "Settings"

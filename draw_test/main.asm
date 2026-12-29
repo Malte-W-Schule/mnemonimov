@@ -2,7 +2,7 @@
 
 bmk "Includes"
 
-include "../vec_libary/main.asm"
+include "../vec_lib/main.asm"
 
 
 bmk "Assets"
