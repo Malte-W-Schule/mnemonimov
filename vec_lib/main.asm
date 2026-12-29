@@ -197,7 +197,9 @@ vec3_load_2:
 
     # --- Load Vec A ---
     cea a0, 0, 1
-    cal vec3_load                       # a0..a2 <- A(x, y, z)
+    lde f32t, a0, vector.x              # a0 <- A.x
+    lde f32t, a1, vector.y              # a1 <- A.y
+    lde f32t, a2, vector.z              # a2 <- A.z
     ret
 
 sbmk "vec3 store 2"
